@@ -1,0 +1,2 @@
+[console_scripts]
+pacific-ocr = pacific_ocr.cli:main

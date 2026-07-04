@@ -1,0 +1,45 @@
+project:
+  name: Pacific iTaukei OCR + LLM Proof of Concept
+  language_name: iTaukei
+  language_code: itaukei
+  owner: USP SRT Project Team
+
+paths:
+  raw_dir: data/raw
+  images_dir: data/processed/images
+  ocr_dir: data/ocr_output
+  corrected_dir: data/corrected
+  corpus_dir: data/corpus
+  manifests_dir: data/manifests
+  models_dir: data/models
+
+ocr:
+  engine: tesseract
+  language: eng                 # Baseline only. Change later if a custom traineddata file is created.
+  page_segmentation_mode: 6     # 6 = one uniform block; test 3, 4, 6, and 11 for newspapers/layouts.
+  oem: 1
+  preprocess:
+    grayscale: true
+    deskew: true
+    threshold: adaptive
+    upscale_factor: 1.5
+
+review:
+  required_statuses:
+    - draft_ocr
+    - native_speaker_checked
+    - peer_checked
+    - approved
+  preserve_original_spelling: true
+  record_uncertain_words: true
+
+llm:
+  base_model: Qwen/Qwen2.5-0.5B
+  max_length: 512
+  learning_rate: 0.0002
+  epochs: 1
+  train_batch_size: 1
+  gradient_accumulation_steps: 8
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05

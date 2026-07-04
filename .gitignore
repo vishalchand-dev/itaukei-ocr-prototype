@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment variables
+.env
+
+# Project data: source scans, generated OCR, corpus and models stay local by default
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/images/
+!data/processed/images/.gitkeep
+data/ocr_output/*
+!data/ocr_output/.gitkeep
+data/corrected/*
+!data/corrected/.gitkeep
+data/corpus/*
+!data/corpus/.gitkeep
+data/manifests/*
+!data/manifests/.gitkeep
+data/models/*
+!data/models/.gitkeep
+
+# Large / generated files
+*.pdf
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.tar.gz

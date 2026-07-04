@@ -1,0 +1,10 @@
+1. Open this folder in VS Code.
+2. Open PowerShell in VS Code terminal.
+3. Run:
+   Set-ExecutionPolicy -Scope Process Bypass
+   .\scripts\setup_windows.ps1
+4. Install Tesseract OCR separately, then run:
+   .\.venv\Scripts\python.exe scripts\check_ocr.py
+5. Place ONE test image in data\raw, then follow README.md.
+
+Do not put a large full archive into the project on day one. First test 20–50 representative pages and measure accuracy.
